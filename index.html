@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Menu</title>
+<style>
+:root{--bg:#fff;--ink:#1d1b1a;--mut:#6b625e;--red:#b3241c;--line:#e4dcd8;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#191716;--ink:#f3eeeb;--mut:#aca29d;--red:#ff7668;--line:#3a3431;color-scheme:dark}}
+body{margin:0 auto;max-width:640px;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;padding:0 16px 96px}
+h1{font:700 2.1rem Georgia,serif;color:var(--red);margin:24px 0 8px}
+nav{position:sticky;top:0;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:10px 0}
+button{font:inherit;white-space:nowrap;border:1px solid var(--red);background:none;color:var(--red);padding:8px 14px;border-radius:4px}
+button[aria-pressed=true]{background:var(--red);color:var(--bg)}
+.i{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.i small{display:block;color:var(--mut)}
+.p{display:flex;gap:10px;text-align:right;font-variant-numeric:tabular-nums}.p b{min-width:2.6em}.p small{font-weight:400}
+a{position:fixed;left:16px;right:16px;bottom:16px;max-width:608px;margin:auto;text-align:center;background:var(--red);color:var(--bg);padding:14px;border-radius:6px;text-decoration:none;font-weight:700}
+</style></head><body><h1 id="name"></h1><nav></nav><main></main><a id="call"></a>
+<script>
+// EDIT THESE THREE LINES
+const SHOP="Delight Pizza n Cafe";
+const PHONE="9765211751";
+const SHEET_CSV_URL="https://docs.google.com/spreadsheets/d/1bhoqFMhr-UE-NJNtrJ8I42aHbAAl9QuhUaxl02djClw/gviz/tq?tqx=out:csv&headers=1";
+
+const BACKUP="Category,Item,Description,S,M,L,Available\r\nVeg Pizza,Margherita,Tomato and basil,99,190,250,Yes\r\nVeg Pizza,Chilli Garlic Spicy,\"Onion, Capsicum, Garlic, Green Chilli\",120,200,265,Yes\r\nVeg Pizza,Fresh Veggie,\"Onion, Capsicum, Tomato, Olives\",120,210,275,Yes\r\nVeg Pizza,Onion Lovers,\"Onion, Red Paprika, Olives\",120,210,275,Yes\r\nVeg Pizza,Veg Mexican,\"Onion, Capsicum, Tomato, Red Paprika, Olives\",125,220,295,Yes\r\nVeg Pizza,Double Cheese Margherita,Double Cheese and Tomato,125,225,305,Yes\r\nVeg Pizza,Veg Supreme,\"Corn, Onion, Capsicum, Red Paprika, Olives\",125,220,295,Yes\r\nVeg Pizza,Jain Pizza,\"No onion, no garlic: Capsicum, Corn, Olives, Jalapenos\",120,220,295,Yes\r\nVeg Pizza,Farmhouse,\"Mushroom, Onion, Capsicum, Tomato, Jalapenos, Olives\",135,235,310,Yes\r\nVeg Pizza,Paneer Tikka,\"Tandoori Paneer, Onion, Capsicum, Red Paprika, Olives\",140,240,315,Yes\r\nVeg Pizza,Simply Corn,\"Corn, Cheese\",120,215,285,Yes\r\nVeg Pizza,Corn & Cheese,\"Corn, Onion, Capsicum, Jalapenos, Olives\",130,230,310,Yes\r\nVeg Pizza,Peppy Paneer,\"Spicy Paneer, Capsicum, Red Paprika\",140,240,315,Yes\r\nVeg Pizza,Paneer Makhani,\"Makhani Paneer, Onion, Capsicum, Tomato\",140,240,315,Yes\r\nVeg Pizza,Peri-Peri Paneer,\"Peri Peri Paneer, Tomato, Capsicum, Onion, Red Paprika, Olives\",140,240,315,Yes\r\nVeg Pizza,Cheesy Delight (Extra Cheese),\"Double Cheese, Onion, Capsicum, Jalapenos, Olives\",135,235,320,Yes\r\nVeg Pizza,Super Veggie Loaded,\"Paneer, Corn, Tomato, Capsicum, Onion, Jalapenos, Olives\",150,245,325,Yes\r\nNon-Veg Pizza,Chicken Cheese,Single Cheese & Chicken,150,245,335,Yes\r\nNon-Veg Pizza,Peppy Chicken,\"Masala Chicken, Capsicum, Red Paprika\",155,250,345,Yes\r\nNon-Veg Pizza,Spicy Garlic Chicken,\"Tandoori Chicken, Onion, Green Chillies, Garlic\",155,250,345,Yes\r\nNon-Veg Pizza,Chicken Sausage,\"Chicken Salami, Onion, Capsicum, Olives\",155,255,350,Yes\r\nNon-Veg Pizza,Tandoori Chicken,\"Tandoori Chicken, Onion, Capsicum, Red Paprika\",160,255,350,Yes\r\nNon-Veg Pizza,Chicken Kheema,\"Spicy Chicken Keema, Onion, Capsicum, Turmeric, Olives\",160,255,350,Yes\r\nNon-Veg Pizza,Butter Chicken,\"Butter Chicken, Onion, Capsicum, Olives\",160,255,350,Yes\r\nNon-Veg Pizza,Barbeque Chicken,\"BBQ Chicken, Onion, Capsicum, Red Paprika, Olives\",160,255,360,Yes\r\nNon-Veg Pizza,Chicken Tikka,\"Tikka Chicken, Onion, Capsicum, Red Paprika, Olives\",170,265,360,Yes\r\nNon-Veg Pizza,Peri-Peri Chicken,\"Peri Peri Chicken, Tomato, Onion, Capsicum, Red Paprika, Olives\",170,265,375,Yes\r\nNon-Veg Pizza,Chicken Mexican,\"Masala Chicken, Onion, Red Paprika, Green Chilli\",185,280,385,Yes\r\nNon-Veg Pizza,Chicken Delight Loaded,\"Tandoori Chicken, Chicken Sausages, Onion, Capsicum, Jalapenos, Olives\",190,285,385,Yes\r\nNon-Veg Pizza,Super Chicken Loaded,\"Masala Chicken, Mayo Chicken, Onion, Capsicum, Tomato, Red Paprika, Olives\",190,285,385,Yes\r\nMilkshakes,Chocolate Milkshake,,100,,,Yes\r\nMilkshakes,Mango Milkshake,,100,,,Yes\r\nMilkshakes,Strawberry Milkshake,,100,,,Yes\r\nMilkshakes,Butterscotch Milkshake,,100,,,Yes\r\nMilkshakes,Pineapple Milkshake,,100,,,Yes\r\nMilkshakes,Mix Fruit Milkshake,,100,,,Yes\r\nMilkshakes,Oreo Milkshake,,110,,,Yes\r\nMilkshakes,Rasmalai Milkshake,,110,,,Yes\r\nMilkshakes,Kitkat Milkshake,,120,,,Yes\r\nMilkshakes,Brownie Milkshake,,120,,,Yes\r\nMilkshakes,Kesar Badam Milkshake,,120,,,Yes\r\nMocktails,Fresh Lime Soda,,70,,,Yes\r\nMocktails,Blue Curacao Punch,,90,,,Yes\r\nMocktails,Ice Lemon Tea,,90,,,Yes\r\nMocktails,Virgin Mojito,,100,,,Yes\r\nMocktails,Watermelon Punch,,110,,,Yes\r\nMocktails,Classic Lemonade,,110,,,Yes\r\nMocktails,Green Apple,,110,,,Yes\r\nMocktails,Strawberry Lemonade,,120,,,Yes\r\n";
+function parse(t){let r=[],row=[],c="",q=false;for(let i=0;i<t.length;i++){const x=t[i];if(q){if(x=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=x}else if(x=='"')q=true;else if(x==','){row.push(c);c=""}else if(x=='\n'){row.push(c.replace(/\r$/,""));r.push(row);row=[];c=""}else c+=x}if(c||row.length){row.push(c);r.push(row)}return r}
+const el=(t,x,c)=>{const e=document.createElement(t);e.textContent=x||"";if(c)e.className=c;return e};
+let current;
+function show(text){
+ const items=parse(text).slice(1).filter(r=>r[1]&&(r[6]||"").trim().toLowerCase()!="no");
+ const cats=[...new Set(items.map(r=>r[0]))];if(!cats.includes(current))current=cats[0];
+ const nav=document.querySelector("nav"),main=document.querySelector("main");nav.textContent=main.textContent="";
+ cats.forEach(k=>{const b=el("button",k);b.setAttribute("aria-pressed",k==current);b.onclick=()=>{current=k;show(text)};nav.append(b)});
+ items.filter(r=>r[0]==current).forEach(r=>{const d=el("div","","i"),l=el("div",r[1]),p=el("div","","p");if(r[2])l.append(el("small",r[2]));
+  const sized=r[4]||r[5];[["S",r[3]],["M",r[4]],["L",r[5]]].forEach(([s,v])=>{if(!v)return;const b=el("b","₹"+v);if(sized)b.prepend(el("small",s));p.append(b)});
+  d.append(l,p);main.append(d)})
+}
+document.title=document.getElementById("name").textContent=SHOP;
+const call=document.getElementById("call");call.href="tel:"+PHONE;call.textContent="Call for home delivery: "+PHONE;
+show(BACKUP);
+if(SHEET_CSV_URL)fetch(SHEET_CSV_URL,{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(show).catch(()=>{});
+</script></body></html>
